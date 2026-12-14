@@ -24,7 +24,7 @@ Environment: 2x NVIDIA L4 on node c1105a-s5 (PCIe only, on different NUMA nodes)
 
 ## Results
 
-All output below is from `logs/lab4-interactive-20261214_083532.out`.
+All output below is from `logs/lab4-interactive-20261214_083959.out`.
 
 ### Correctness
 
@@ -57,16 +57,24 @@ All four values are wrong. The center point (row 512) is rank 1's first owned ro
 
 | | 1 GPU | 2 GPUs (MPI) | 2 GPUs (NCCL) |
 |---|---:|---:|---:|
-| runs (ms) | 0.7987, 0.8013, 0.7869 | 0.4131, 0.4137, 0.4103 | 0.4016, 0.4014, 0.3971 |
-| median `per_iter_ms` | 0.7987 | 0.4131 | 0.4014 |
-| speedup vs 1 GPU | 1.00 | 1.933 | 1.990 |
-| efficiency (speedup / 2) | 1.00 | 0.967 | 0.995 |
+| runs (ms) | 0.7993, 0.8008, 0.7944 | 0.4130, 0.4140, 0.4101 | 0.4014, 0.4029, 0.3977 |
+| median `per_iter_ms` | 0.7993 | 0.4130 | 0.4014 |
+| speedup vs 1 GPU | 1.00 | 1.935 | 1.991 |
+| efficiency (speedup / 2) | 1.00 | 0.968 | 0.996 |
 
-NCCL vs MPI: 0.4131 / 0.4014 = 1.029, so NCCL is about 3% faster.
+NCCL vs MPI: 0.4130 / 0.4014 = 1.029, so NCCL is about 3% faster.
 
 ## Problem encountered
 
-PROBLEM_PLACEHOLDER
+The first time I ran the script inside my 2-GPU allocation (through an `srun` step), every MPI run failed before my code even started:
+
+```
+There are not enough slots available in the system to satisfy the 2
+slots that were requested by the application:
+  ./jacobi_mpi
+```
+
+The job had 2 tasks, but the `srun` step I was running in only had 1, so Slurm set `SLURM_NTASKS=1` and Open MPI decided it was only allowed to start 1 process. The node still had both GPUs and 8 CPUs. I fixed it in `run_lab4.slurm`: when `SLURM_NTASKS` is less than 2, the script adds `--map-by :OVERSUBSCRIBE` to `mpirun`. Under a normal `sbatch` run it's 2 and nothing changes. After that both sizes passed.
 
 ## AI use
 

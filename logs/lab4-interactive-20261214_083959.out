@@ -5,7 +5,7 @@ Currently Loaded Modules:
  
 
 == Environment ==
-Mon Dec 14 08:35:34 AM EST 2026
+Mon Dec 14 08:40:01 AM EST 2026
 c1105a-s5.ufhpc
 index, name, driver_version, compute_cap, memory.total [MiB]
 0, NVIDIA L4, 580.178.04, 8.9, 23034 MiB
@@ -59,8 +59,8 @@ $ ./check.sh outputs/single_1024x1024_500.out outputs/nccl2_1024x1024_500.out
 PASS
 
 --- 1001 1333 500
-rank 1 of 2: local_rank 1, owns global rows 501 to 1000 (500 rows)
 rank 0 of 2: local_rank 0, owns global rows 0 to 500 (501 rows)
+rank 1 of 2: local_rank 1, owns global rows 501 to 1000 (500 rows)
 $ ./check.sh outputs/single_1001x1333_500.out outputs/mpi2_1001x1333_500.out
   residual    1 GPU 1.1460842159e+01   multi 1.1460842159e+01   rel diff 0.00e+00   ok
   checksum    1 GPU 6.5417916879e+05   multi 6.5417916879e+05   rel diff 0.00e+00   ok
@@ -86,31 +86,31 @@ FAIL
 == Timing: 4096 4096 2000, 3 runs each, median per_iter_ms ==
 --- run 1
 RESULT ny=4096 nx=4096 iters=2000 ranks=1 residual=2.1235348711e+01 checksum=8.2841452098e+06 wchecksum=1.2432807359e+11 center=4.9383693933e-01
-TIMING total_ms=1597.369 per_iter_ms=0.7987
+TIMING total_ms=1598.623 per_iter_ms=0.7993
 RESULT ny=4096 nx=4096 iters=2000 ranks=2 residual=2.1235348711e+01 checksum=8.2841452098e+06 wchecksum=1.2432807359e+11 center=4.9383693933e-01
-TIMING total_ms=826.129 per_iter_ms=0.4131
+TIMING total_ms=826.004 per_iter_ms=0.4130
 RESULT ny=4096 nx=4096 iters=2000 ranks=2 residual=2.1235348711e+01 checksum=8.2841452098e+06 wchecksum=1.2432807359e+11 center=4.9383693933e-01 backend=nccl
-TIMING total_ms=803.129 per_iter_ms=0.4016
+TIMING total_ms=802.825 per_iter_ms=0.4014
 --- run 2
 RESULT ny=4096 nx=4096 iters=2000 ranks=1 residual=2.1235348711e+01 checksum=8.2841452098e+06 wchecksum=1.2432807359e+11 center=4.9383693933e-01
-TIMING total_ms=1602.602 per_iter_ms=0.8013
+TIMING total_ms=1601.545 per_iter_ms=0.8008
 RESULT ny=4096 nx=4096 iters=2000 ranks=2 residual=2.1235348711e+01 checksum=8.2841452098e+06 wchecksum=1.2432807359e+11 center=4.9383693933e-01
-TIMING total_ms=827.495 per_iter_ms=0.4137
+TIMING total_ms=827.990 per_iter_ms=0.4140
 RESULT ny=4096 nx=4096 iters=2000 ranks=2 residual=2.1235348711e+01 checksum=8.2841452098e+06 wchecksum=1.2432807359e+11 center=4.9383693933e-01 backend=nccl
-TIMING total_ms=802.751 per_iter_ms=0.4014
+TIMING total_ms=805.812 per_iter_ms=0.4029
 --- run 3
 RESULT ny=4096 nx=4096 iters=2000 ranks=1 residual=2.1235348711e+01 checksum=8.2841452098e+06 wchecksum=1.2432807359e+11 center=4.9383693933e-01
-TIMING total_ms=1573.841 per_iter_ms=0.7869
+TIMING total_ms=1588.839 per_iter_ms=0.7944
 RESULT ny=4096 nx=4096 iters=2000 ranks=2 residual=2.1235348711e+01 checksum=8.2841452098e+06 wchecksum=1.2432807359e+11 center=4.9383693933e-01
-TIMING total_ms=820.651 per_iter_ms=0.4103
+TIMING total_ms=820.266 per_iter_ms=0.4101
 RESULT ny=4096 nx=4096 iters=2000 ranks=2 residual=2.1235348711e+01 checksum=8.2841452098e+06 wchecksum=1.2432807359e+11 center=4.9383693933e-01 backend=nccl
-TIMING total_ms=794.172 per_iter_ms=0.3971
+TIMING total_ms=795.418 per_iter_ms=0.3977
 
 == Timing summary (per_iter_ms) ==
-1 GPU      runs: 0.7987 0.8013 0.7869   median 0.7987
-2 GPU MPI  runs: 0.4131 0.4137 0.4103   median 0.4131
-speedup = 1.933   efficiency = 0.967
-2 GPU NCCL runs: 0.4016 0.4014 0.3971   median 0.4014
+1 GPU      runs: 0.7993 0.8008 0.7944   median 0.7993
+2 GPU MPI  runs: 0.4130 0.4140 0.4101   median 0.4130
+speedup = 1.935   efficiency = 0.968
+2 GPU NCCL runs: 0.4014 0.4029 0.3977   median 0.4014
 MPI/NCCL ratio = 1.029
 
 overall status=0
