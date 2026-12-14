@@ -1,0 +1,9 @@
+rank 1 of 2: local_rank 1, owns global rows 501 to 1000 (500 rows)
+rank 0 of 2: local_rank 0, owns global rows 0 to 500 (501 rows)
+iter   100  residual 2.610507e+01
+iter   200  residual 1.832778e+01
+iter   300  residual 1.490112e+01
+iter   400  residual 1.285684e+01
+iter   500  residual 1.146084e+01
+RESULT ny=1001 nx=1333 iters=500 ranks=2 residual=1.1460842159e+01 checksum=6.5417916879e+05 wchecksum=9.3476131987e+09 center=4.9762457609e-01
+TIMING total_ms=29.936 per_iter_ms=0.0599

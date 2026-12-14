@@ -1,0 +1,91 @@
+
+Currently Loaded Modules:
+  1) cuda/13.2.1   2) gcc/14.2.0   3) openmpi/5.0.10   4) nccl/20.11
+
+ 
+
+== Environment ==
+Mon Dec 14 08:35:34 AM EST 2026
+c1105a-s5.ufhpc
+index, name, driver_version, compute_cap, memory.total [MiB]
+0, NVIDIA L4, 580.178.04, 8.9, 23034 MiB
+1, NVIDIA L4, 580.178.04, 8.9, 23034 MiB
+	[4mGPU0	GPU1	NIC0	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	SYS	SYS	24-27	1		N/A
+GPU1	SYS	 X 	SYS	76-79	3		N/A
+NIC0	SYS	SYS	 X 				
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+
+NIC Legend:
+
+  NIC0: mlx5_0
+
+Cuda compilation tools, release 13.2, V13.2.78
+Build cuda_13.2.r13.2/compiler.37668154_0
+mpirun (Open MPI) 5.0.10
+mode=all nccl=1 repeats=3 job=55663248
+
+== Build ==
+rm -f jacobi_single jacobi_mpi jacobi_nccl
+nvcc -O2 -std=c++17 -arch=sm_89            -lineinfo jacobi_single.cu -o jacobi_single
+nvcc -O2 -std=c++17 -arch=sm_89            -lineinfo -ccbin mpicxx jacobi_mpi.cu -o jacobi_mpi
+nvcc -O2 -std=c++17 -arch=sm_89            -lineinfo -ccbin mpicxx jacobi_nccl.cu -I/apps/nvidia/nvhpc/Linux_x86_64/20.11/comm_libs/nccl/include -L/apps/nvidia/nvhpc/Linux_x86_64/20.11/comm_libs/nccl/lib -lnccl -o jacobi_nccl
+
+== Correctness: 1 GPU vs 2 GPUs ==
+--- 1024 1024 500
+rank 1 of 2: local_rank 1, owns global rows 512 to 1023 (512 rows)
+rank 0 of 2: local_rank 0, owns global rows 0 to 511 (512 rows)
+$ ./check.sh outputs/single_1024x1024_500.out outputs/mpi2_1024x1024_500.out
+  residual    1 GPU 1.0249742265e+01   multi 1.0249742265e+01   rel diff 0.00e+00   ok
+  checksum    1 GPU 5.1070659164e+05   multi 5.1070659164e+05   rel diff 0.00e+00   ok
+  wchecksum   1 GPU 7.4213449430e+09   multi 7.4213449430e+09   rel diff 0.00e+00   ok
+  center      1 GPU 5.0428926945e-01   multi 5.0428926945e-01   rel diff 0.00e+00   ok
+PASS
+
+$ ./check.sh outputs/single_1024x1024_500.out outputs/nccl2_1024x1024_500.out
+  residual    1 GPU 1.0249742265e+01   multi 1.0249742265e+01   rel diff 0.00e+00   ok
+  checksum    1 GPU 5.1070659164e+05   multi 5.1070659164e+05   rel diff 0.00e+00   ok
+  wchecksum   1 GPU 7.4213449430e+09   multi 7.4213449430e+09   rel diff 0.00e+00   ok
+  center      1 GPU 5.0428926945e-01   multi 5.0428926945e-01   rel diff 0.00e+00   ok
+PASS
+
+--- 1001 1333 500
+rank 1 of 2: local_rank 1, owns global rows 501 to 1000 (500 rows)
+rank 0 of 2: local_rank 0, owns global rows 0 to 500 (501 rows)
+$ ./check.sh outputs/single_1001x1333_500.out outputs/mpi2_1001x1333_500.out
+  residual    1 GPU 1.1460842159e+01   multi 1.1460842159e+01   rel diff 0.00e+00   ok
+  checksum    1 GPU 6.5417916879e+05   multi 6.5417916879e+05   rel diff 0.00e+00   ok
+  wchecksum   1 GPU 9.3476131987e+09   multi 9.3476131987e+09   rel diff 0.00e+00   ok
+  center      1 GPU 4.9762457609e-01   multi 4.9762457609e-01   rel diff 0.00e+00   ok
+PASS
+
+$ ./check.sh outputs/single_1001x1333_500.out outputs/nccl2_1001x1333_500.out
+  residual    1 GPU 1.1460842159e+01   multi 1.1460842159e+01   rel diff 0.00e+00   ok
+  checksum    1 GPU 6.5417916879e+05   multi 6.5417916879e+05   rel diff 0.00e+00   ok
+  wchecksum   1 GPU 9.3476131987e+09   multi 9.3476131987e+09   rel diff 0.00e+00   ok
+  center      1 GPU 4.9762457609e-01   multi 4.9762457609e-01   rel diff 0.00e+00   ok
+PASS
+
+== Break it: no halo exchange (-DBREAK_IT), 1024 size ==
+$ ./check.sh outputs/single_1024x1024_500.out outputs/breakit_1024x1024_500.out   (FAIL expected here)
+  residual    1 GPU 1.0249742265e+01   multi 1.0118360751e+01   rel diff 1.28e-02   MISMATCH
+  checksum    1 GPU 5.1070659164e+05   multi 4.9864307421e+05   rel diff 2.36e-02   MISMATCH
+  wchecksum   1 GPU 7.4213449430e+09   multi 7.3357173251e+09   rel diff 1.15e-02   MISMATCH
+  center      1 GPU 5.0428926945e-01   multi 2.5185886770e-02   rel diff 9.50e-01   MISMATCH
+FAIL
+
+== Timing: 4096 4096 2000, 3 runs each, median per_iter_ms ==
+--- run 1
+RESULT ny=4096 nx=4096 iters=2000 ranks=1 residual=2.1235348711e+01 checksum=8.2841452098e+06 wchecksum=1.2432807359e+11 center=4.9383693933e-01
+TIMING total_ms=1597.369 per_iter_ms=0.7987
+RESULT ny=4096 nx=4096 iters=2000 ranks=2 residual=2.1235348711e+01 checksum=8.2841452098e+06 wchecksum=1.2432807359e+11 center=4.9383693933e-01
+TIMING total_ms=826.129 per_iter_ms=0.4131

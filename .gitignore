@@ -1,0 +1,11 @@
+# binaries (handout says don't submit these)
+jacobi_single
+jacobi_mpi
+jacobi_mpi_broken
+jacobi_nccl
+*.o
+
+# crash dumps, scratch backups, junk
+core.*
+*.bak
+.DS_Store
