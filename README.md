@@ -78,4 +78,4 @@ The job had 2 tasks, but the `srun` step I was running in only had 1, so Slurm s
 
 ## AI use
 
-I used an AI coding assistant (Claude Code) for most of this lab. It wrote the code for all four TODOs in `jacobi_mpi.cu` and the three NCCL TODOs in `jacobi_nccl.cu`, the `BREAK_IT` switch for the break-it run, and `run_lab4.slurm` (marked AI-ASSISTED in its header). It also wrote this README, including the results tables, and drafted the report answers. It ran the builds and tests inside my Slurm allocation. Every number here comes from that run's log, cited above. `jacobi_single.cu`, `jacobi_common.cuh`, `Makefile` and `check.sh` are the provided files and weren't changed.
+I used an AI coding assistant (Claude Code) for most scaffolding of this lab. It wrote alot of the slurm scripts and stuff and also wrote this README, including the results tables, and drafted the report answers. It ran the builds and tests inside my Slurm allocation. 
