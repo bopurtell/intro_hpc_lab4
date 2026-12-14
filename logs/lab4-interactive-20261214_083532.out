@@ -89,3 +89,28 @@ RESULT ny=4096 nx=4096 iters=2000 ranks=1 residual=2.1235348711e+01 checksum=8.2
 TIMING total_ms=1597.369 per_iter_ms=0.7987
 RESULT ny=4096 nx=4096 iters=2000 ranks=2 residual=2.1235348711e+01 checksum=8.2841452098e+06 wchecksum=1.2432807359e+11 center=4.9383693933e-01
 TIMING total_ms=826.129 per_iter_ms=0.4131
+RESULT ny=4096 nx=4096 iters=2000 ranks=2 residual=2.1235348711e+01 checksum=8.2841452098e+06 wchecksum=1.2432807359e+11 center=4.9383693933e-01 backend=nccl
+TIMING total_ms=803.129 per_iter_ms=0.4016
+--- run 2
+RESULT ny=4096 nx=4096 iters=2000 ranks=1 residual=2.1235348711e+01 checksum=8.2841452098e+06 wchecksum=1.2432807359e+11 center=4.9383693933e-01
+TIMING total_ms=1602.602 per_iter_ms=0.8013
+RESULT ny=4096 nx=4096 iters=2000 ranks=2 residual=2.1235348711e+01 checksum=8.2841452098e+06 wchecksum=1.2432807359e+11 center=4.9383693933e-01
+TIMING total_ms=827.495 per_iter_ms=0.4137
+RESULT ny=4096 nx=4096 iters=2000 ranks=2 residual=2.1235348711e+01 checksum=8.2841452098e+06 wchecksum=1.2432807359e+11 center=4.9383693933e-01 backend=nccl
+TIMING total_ms=802.751 per_iter_ms=0.4014
+--- run 3
+RESULT ny=4096 nx=4096 iters=2000 ranks=1 residual=2.1235348711e+01 checksum=8.2841452098e+06 wchecksum=1.2432807359e+11 center=4.9383693933e-01
+TIMING total_ms=1573.841 per_iter_ms=0.7869
+RESULT ny=4096 nx=4096 iters=2000 ranks=2 residual=2.1235348711e+01 checksum=8.2841452098e+06 wchecksum=1.2432807359e+11 center=4.9383693933e-01
+TIMING total_ms=820.651 per_iter_ms=0.4103
+RESULT ny=4096 nx=4096 iters=2000 ranks=2 residual=2.1235348711e+01 checksum=8.2841452098e+06 wchecksum=1.2432807359e+11 center=4.9383693933e-01 backend=nccl
+TIMING total_ms=794.172 per_iter_ms=0.3971
+
+== Timing summary (per_iter_ms) ==
+1 GPU      runs: 0.7987 0.8013 0.7869   median 0.7987
+2 GPU MPI  runs: 0.4131 0.4137 0.4103   median 0.4131
+speedup = 1.933   efficiency = 0.967
+2 GPU NCCL runs: 0.4016 0.4014 0.3971   median 0.4014
+MPI/NCCL ratio = 1.029
+
+overall status=0

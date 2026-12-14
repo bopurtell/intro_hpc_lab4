@@ -9,3 +9,10 @@ jacobi_nccl
 core.*
 *.bak
 .DS_Store
+
+# per-run .out files (the cited log has all of them), holding-job logs
+outputs/
+logs/lab4-hold-*.out
+
+# report draft, the pdf goes on canvas
+report/

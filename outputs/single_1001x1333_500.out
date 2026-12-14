@@ -1,7 +1,0 @@
-iter   100  residual 2.610507e+01
-iter   200  residual 1.832778e+01
-iter   300  residual 1.490112e+01
-iter   400  residual 1.285684e+01
-iter   500  residual 1.146084e+01
-RESULT ny=1001 nx=1333 iters=500 ranks=1 residual=1.1460842159e+01 checksum=6.5417916879e+05 wchecksum=9.3476131987e+09 center=4.9762457609e-01
-TIMING total_ms=32.181 per_iter_ms=0.0644

@@ -1,5 +1,0 @@
-  residual    1 GPU 1.0249742265e+01   multi 1.0118360751e+01   rel diff 1.28e-02   MISMATCH
-  checksum    1 GPU 5.1070659164e+05   multi 4.9864307421e+05   rel diff 2.36e-02   MISMATCH
-  wchecksum   1 GPU 7.4213449430e+09   multi 7.3357173251e+09   rel diff 1.15e-02   MISMATCH
-  center      1 GPU 5.0428926945e-01   multi 2.5185886770e-02   rel diff 9.50e-01   MISMATCH
-FAIL
